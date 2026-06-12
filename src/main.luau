@@ -6,7 +6,7 @@ const process = require("@lute/process")
 
 const parser = cli.parser()
 parser:add("silent", "flag", { help = "Run in silent mode" })
-parser:add("dir", "variadic", { help = "Directories to apply the fixes to (defaults to Packages)" })
+parser:add("dir", "variadic", { help = "Directories to apply the fixes to (e.g. Packages, roblox_packages)" })
 parser:add("string-requires", "flag", { help = "Convert roblox paths to string requires", aliases = { "sr" } })
 parser:add("help", "flag", {
 	help = "Show this help message.",
