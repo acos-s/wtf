@@ -34,7 +34,7 @@ Then, follow these steps:
 
 ```sh
 # clone the repository
-git clone https://github.com/USER/wtf
+git clone https://github.com/acos-s/wtf
 cd wtf
 
 # trust the local mise configuration (only needed once)
