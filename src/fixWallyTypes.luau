@@ -194,14 +194,26 @@ const function _rewriteLink(p: string, useStringRequires: boolean?)
 	end
 	newContentsBuilder[length + 1] = `return {LINK_NAME}`
 
-	local ok, err = pcall(function()
-		fs.writeStringToFile(p, table.concat(newContentsBuilder, "\n"))
-	end)
+	do
+		const ok, err = pcall(function()
+			fs.remove(p)
+		end)
+		if not ok then
+			logging.error(`Failed to delete hardlink at {p}: {err}`)
+		else
+			logging.success(`Removed hardlink {path.format(p)}`)
+		end
+	end
 
-	if not ok then
-		logging.error(`Failed to write to {p}: {err}`)
-	else
-		logging.success(`Fixed {path.format(p)}`)
+	do
+		const ok, err = pcall(function()
+			fs.writeStringToFile(p, table.concat(newContentsBuilder, "\n"))
+		end)
+		if not ok then
+			logging.error(`Failed to write to {p}: {err}`)
+		else
+			logging.success(`Fixed {path.format(p)}`)
+		end
 	end
 end
 
