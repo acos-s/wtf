@@ -107,7 +107,7 @@ const function _getMainLuauPath(p: path.Pathlike): (path.Pathlike?, path.Pathlik
 
 	for _, luaSourceContainer in POTENTIAL_LUAU_INITS do
 		local luauPath = path.format(path.join(p, luaSourceContainer))
-		if fs.type(luauPath) == "file" then
+		if fs.exists(luauPath) and fs.type(luauPath) == "file" then
 			return p, luauPath
 		end
 	end
